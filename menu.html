@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu &amp; Order — FOOK_INC Medan</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AOS (Animate On Scroll) via CDN -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF8F5',
+            charcoal: '#1C1917',
+            warmgray: '#57534E',
+            mustard: '#F59E0B',
+            amberdark: '#D97706',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      background-image: radial-gradient(rgba(28, 25, 23, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: #1C1917;
+      overflow-x: hidden;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-amber-300 selection:text-stone-900 pb-28">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-3 transition-all duration-300">
+    <div class="bg-charcoal text-amber-400 px-4 py-2.5 rounded-full shadow-xl border border-amber-400/30 text-sm font-semibold flex items-center gap-2 whitespace-nowrap">
+      <span>✓</span>
+      <span id="toastText">Berhasil ditambahkan ke keranjang</span>
+    </div>
+  </div>
+
+  <!-- Navbar Konsisten -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#FAF8F5]/90 border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="index.html" class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-charcoal shrink-0">
+          FOOK_INC
+        </a>
+        <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#16A34A] text-white tracking-wide shrink-0">
+          100% HALAL
+        </span>
+      </div>
+
+      <nav class="flex items-center gap-1.5 sm:gap-5 text-xs sm:text-sm font-semibold">
+        <a href="index.html" class="text-warmgray hover:text-charcoal px-2 py-1 rounded-lg transition">
+          Beranda
+        </a>
+        <a href="menu.html" class="text-charcoal font-bold px-2 py-1 rounded-lg bg-amber-100/80">
+          Menu &amp; Order
+        </a>
+        <a href="index.html#lokasi" class="text-warmgray hover:text-charcoal px-2 py-1 rounded-lg transition">
+          Lokasi
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 1. Header Menu & Pencarian Cepat -->
+  <section class="pt-7 pb-4">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <div>
+          <a href="index.html" class="inline-flex items-center gap-1 text-xs font-bold text-amberdark hover:underline mb-1">
+            ← Kembali ke Beranda
+          </a>
+          <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-charcoal">
+            Menu &amp; Paket FOOK_INC
+          </h1>
+        </div>
+        <div class="text-xs text-warmgray bg-white border border-stone-200 px-3.5 py-2 rounded-xl self-start sm:self-auto">
+          <strong class="text-charcoal">100% Halal</strong> • Jl. Biduk No. 8, Medan
+        </div>
+      </div>
+
+      <!-- Search Bar Real-Time -->
+      <div class="relative mb-4">
+        <input
+          id="searchInput"
+          type="text"
+          oninput="handleSearch(this.value)"
+          placeholder="Cari menu... contoh: moza, bundling, badak, katsu"
+          class="w-full px-4 py-3.5 rounded-2xl bg-white border border-stone-300 text-sm text-charcoal shadow-sm focus:outline-none focus:border-amberdark"
+        />
+      </div>
+
+      <!-- Sticky Category Tabs -->
+      <div id="categoryTabs" class="sticky top-16 z-30 bg-[#FAF8F5]/95 backdrop-blur-sm py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-stone-200/70"></div>
+    </div>
+  </section>
+
+  <!-- 2. Daftar 57 Menu Asli FOOK_INC -->
+  <main class="py-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+      <div id="emptyResult" class="hidden bg-white border border-stone-200 rounded-2xl p-10 text-center mt-4">
+        <p class="font-display font-bold text-charcoal mb-1">Menu tidak ditemukan</p>
+        <p class="text-xs text-warmgray">Coba kata kunci lain atau pilih tab kategori "Semua".</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- 3. Tombol Keranjang Melayang -->
+  <button
+    onclick="openCart()"
+    aria-label="Buka Keranjang Pesanan"
+    class="fixed bottom-5 right-5 z-40 active:scale-95 transition flex items-center gap-2.5 bg-mustard hover:bg-amberdark text-charcoal font-display font-extrabold px-4 py-3 rounded-2xl shadow-2xl border border-amber-300 cursor-pointer"
+  >
+    <span class="text-lg leading-none">🛒</span>
+    <div class="text-left leading-tight">
+      <div class="text-xs font-extrabold flex items-center gap-1.5">
+        <span>Keranjang</span>
+        <span id="fabCartCount" class="bg-charcoal text-white text-[11px] font-extrabold px-1.5 py-0.5 rounded-full">0</span>
+      </div>
+      <div id="fabCartTotal" class="text-[11px] font-bold text-charcoal/85">Rp 0</div>
+    </div>
+  </button>
+
+  <!-- Backdrop Overlay -->
+  <div id="cartOverlay" onclick="closeCart()" class="fixed inset-0 bg-black/50 backdrop-blur-[2px] z-50 hidden opacity-0 transition-opacity duration-300"></div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream z-50 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col border-l border-stone-200">
+    <div class="px-5 py-4 bg-white border-b border-stone-200 flex items-center justify-between">
+      <div>
+        <h2 class="font-display font-extrabold text-lg text-charcoal">Keranjang Pesanan</h2>
+        <p class="text-xs text-warmgray">FOOK_INC • Checkout ke WhatsApp</p>
+      </div>
+      <button onclick="closeCart()" class="w-9 h-9 rounded-xl bg-stone-100 hover:bg-stone-200 text-charcoal font-bold flex items-center justify-center cursor-pointer">
+        ✕
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      <div id="cartItemsContainer" class="space-y-3"></div>
+
+      <div id="checkoutFormBox" class="bg-white border border-stone-200 rounded-2xl p-4 space-y-4 hidden">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-warmgray mb-2">
+            Tipe Pesanan
+          </label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-ordertype="Dine-in" onclick="setOrderType('Dine-in')" class="order-type-btn py-2 px-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-charcoal text-white border-charcoal">
+              Dine-in
+            </button>
+            <button type="button" data-ordertype="Takeaway" onclick="setOrderType('Takeaway')" class="order-type-btn py-2 px-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-white text-charcoal border-stone-300 hover:bg-stone-50">
+              Takeaway
+            </button>
+            <button type="button" data-ordertype="Delivery" onclick="setOrderType('Delivery')" class="order-type-btn py-2 px-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-white text-charcoal border-stone-300 hover:bg-stone-50">
+              Delivery
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label for="customerName" class="block text-xs font-bold uppercase tracking-wider text-warmgray mb-1.5">
+            Nama Pemesan <span class="text-[#DC2626]">*</span>
+          </label>
+          <input
+            id="customerName"
+            type="text"
+            placeholder="Contoh: Rina / Budi"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-cream/60 text-sm text-charcoal focus:outline-none focus:border-amberdark"
+          />
+        </div>
+
+        <div>
+          <label for="customerNote" class="block text-xs font-bold uppercase tracking-wider text-warmgray mb-1.5">
+            Catatan Tambahan (Opsional)
+          </label>
+          <textarea
+            id="customerNote"
+            rows="2"
+            placeholder="Contoh: kuah dipisah, level pedas sedang, atau alamat antar..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-cream/60 text-sm text-charcoal focus:outline-none focus:border-amberdark"
+          ></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-5 bg-white border-t border-stone-200 space-y-3">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-warmgray font-medium">Total Pesanan</span>
+        <span id="cartTotalText" class="font-display font-extrabold text-lg text-charcoal">Rp 0</span>
+      </div>
+      <button
+        onclick="sendOrderToWhatsApp()"
+        class="w-full active:scale-95 transition bg-mustard hover:bg-amberdark text-charcoal font-display font-extrabold text-sm sm:text-base py-3.5 rounded-2xl shadow-lg shadow-amber-500/20 cursor-pointer"
+      >
+        Kirim Pesanan ke WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    // Nomor WhatsApp resmi FOOK_INC (08116780886 dalam format internasional)
+    const WA_NUMBER = "628116780886";
+
+    const CATEGORIES = [
+      "Semua",
+      "Spesial Pasti Puas",
+      "Simple Bikin Kenyang",
+      "Paket Bundling",
+      "Snack",
+      "Tambahan Topping",
+      "Minuman",
+    ];
+
+    const IMG_MIE = "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=700&q=80";
+    const IMG_PEDAS = "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=700&q=80";
+    const IMG_NASI = "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=80";
+    const IMG_BUBUR = "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=700&q=80";
+    const IMG_SNACK = "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=700&q=80";
+    const IMG_TOPPING = "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=700&q=80";
+    const IMG_DRINK = "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=700&q=80";
+
+    const MENU_ITEMS = [
+      // [Spesial Pasti Puas]
+      { id: 1, name: "Dry Chilli Noodle", category: "Spesial Pasti Puas", price: 35000, badge: "Pedas", img: IMG_PEDAS, mieOptions: ["Halus", "Kasar", "Karet"] },
+      { id: 2, name: "Mie Singapur", category: "Spesial Pasti Puas", price: 43000, img: IMG_MIE, mieOptions: ["Halus", "Kasar", "Karet"] },
+      { id: 3, name: "Fook Inc Special", category: "Spesial Pasti Puas", price: 41000, badge: "Best Seller", img: IMG_MIE, mieOptions: ["Halus", "Kasar", "Karet"] },
+      { id: 4, name: "Bubur Ayam Special", category: "Spesial Pasti Puas", price: 41000, img: IMG_BUBUR },
+      { id: 5, name: "Mie Mozza", category: "Spesial Pasti Puas", price: 45000, badge: "Viral", img: IMG_MIE, mieOptions: ["Halus", "Kasar", "Karet"] },
+      { id: 6, name: "Mie / Nasi Katsu", category: "Spesial Pasti Puas", price: 50000, img: IMG_NASI, karboOptions: ["Mie Halus", "Mie Kasar", "Mie Karet", "Nasi"] },
+      { id: 7, name: "Mala Noodle Soup", category: "Spesial Pasti Puas", price: 50000, badge: "Pedas", img: IMG_PEDAS, mieOptions: ["Halus", "Kasar", "Karet"] },
+      { id: 8, name: "Creamy Mala Noodle", category: "Spesial Pasti Puas", price: 50000, img: IMG_MIE, mieOptions: ["Halus", "Kasar", "Karet"] },
+      { id: 9, name: "Mie / Nasi Beef Truffle", category: "Spesial Pasti Puas", price: 55000, badge: "Premium", img: IMG_NASI, karboOptions: ["Mie Halus", "Mie Kasar", "Mie Karet", "Nasi"] },
+
+      // [Simple Bikin Kenyang]
+      { id: 10, name: "Mie / Nasi / Bubur Ayam Jamur", category: "Simple Bikin Kenyang", img: IMG_MIE, sizes: [{ label: "Biasa", price: 20000 }, { label: "Jumbo", price: 29000 }], karboOptions: ["Mie Halus", "Mie Kasar", "Mie Karet", "Nasi", "Bubur"] },
+      { id: 11, name: "Mie / Nasi / Bubur Ayam Steam", category: "Simple Bikin Kenyang", img: IMG_BUBUR, sizes: [{ label: "Biasa", price: 22000 }, { label: "Jumbo", price: 31000 }], karboOptions: ["Mie Halus", "Mie Kasar", "Mie Karet", "Nasi", "Bubur"] },
+      { id: 12, name: "Mie / Nasi / Bubur Ayam Mercon", category: "Simple Bikin Kenyang", badge: "Pedas", img: IMG_PEDAS, sizes: [{ label: "Biasa", price: 24000 }, { label: "Jumbo", price: 33000 }], karboOptions: ["Mie Halus", "Mie Kasar", "Mie Karet", "Nasi", "Bubur"] },
+      { id: 13, name: "Bakmoy", category: "Simple Bikin Kenyang", price: 31000, img: IMG_NASI },
+      { id: 14, name: "Nasi Gila", category: "Simple Bikin Kenyang", price: 31000, img: IMG_NASI },
+      { id: 15, name: "Nasi / Mie Ayam Sambal Matah", category: "Simple Bikin Kenyang", price: 35000, img: IMG_NASI, karboOptions: ["Nasi", "Mie Halus", "Mie Kasar", "Mie Karet"] },
+      { id: 16, name: "Nasi Bagor Sambal Matah/Mercon", category: "Simple Bikin Kenyang", price: 33000, img: IMG_NASI, sambalOptions: ["Matah", "Mercon"] },
+      { id: 17, name: "Mie Polos", category: "Simple Bikin Kenyang", price: 15000, img: IMG_MIE, mieOptions: ["Halus", "Kasar", "Karet"] },
+
+      // [Paket Bundling]
+      { id: 18, name: "Bundling Sendiri 1: Mie Ayam Jamur + Teh Melati", category: "Paket Bundling", img: IMG_MIE, sizes: [{ label: "Biasa", price: 50000 }, { label: "Jumbo (+Rp 8.000)", price: 58000 }], mieOptions: ["Halus", "Kasar", "Karet"] },
+      { id: 19, name: "Bundling Sendiri 2: Dry Chilli Noodle + Teh Melati", category: "Paket Bundling", price: 40000, img: IMG_PEDAS, mieOptions: ["Halus", "Kasar", "Karet"] },
+      { id: 20, name: "Bundling Sendiri 3: Bakso Goreng + Lemongrass Tea", category: "Paket Bundling", price: 38000, img: IMG_SNACK },
+      { id: 21, name: "Bundling Berdua 1: 2 Mie Ayam Jamur + 2 Teh Melati", category: "Paket Bundling", badge: "Hemat", img: IMG_MIE, sizes: [{ label: "Biasa", price: 55000 }, { label: "Jumbo (+Rp 16.000)", price: 71000 }], mieOptions: ["Halus", "Kasar", "Karet"] },
+      { id: 22, name: "Bundling Berdua 2: 2 Fook Inc Special + 2 Lemongrass Tea", category: "Paket Bundling", price: 100000, img: IMG_MIE, mieOptions: ["Halus", "Kasar", "Karet"] },
+      { id: 23, name: "Bundling Berdua 3: Bakso Goreng + Mala Dumplings + 2 Teh Melati", category: "Paket Bundling", price: 88000, img: IMG_SNACK },
+
+      // [Snack]
+      { id: 24, name: "Bakso Kuah", category: "Snack", price: 25000, img: IMG_SNACK },
+      { id: 25, name: "Bakso Goreng", category: "Snack", price: 30000, badge: "Favorit", img: IMG_SNACK },
+      { id: 26, name: "Pangsit Goreng", category: "Snack", price: 25000, img: IMG_SNACK },
+      { id: 27, name: "Pangsit Kuah", category: "Snack", price: 25000, img: IMG_SNACK },
+      { id: 28, name: "Pangsit Special", category: "Snack", price: 38000, img: IMG_SNACK },
+      { id: 29, name: "Mala Dumplings", category: "Snack", price: 38000, img: IMG_SNACK },
+      { id: 30, name: "Spring Roll", category: "Snack", price: 35000, img: IMG_SNACK },
+
+      // [Tambahan Topping]
+      { id: 31, name: "Telur Onsen", category: "Tambahan Topping", price: 10000, img: IMG_TOPPING },
+      { id: 32, name: "Bakso Kuah (2 pcs)", category: "Tambahan Topping", price: 10000, img: IMG_TOPPING },
+      { id: 33, name: "Bakso Goreng / pcs", category: "Tambahan Topping", price: 11000, img: IMG_TOPPING },
+      { id: 34, name: "Pangsit Kuah / pcs", category: "Tambahan Topping", price: 8000, img: IMG_TOPPING },
+      { id: 35, name: "Ayam Katsu", category: "Tambahan Topping", price: 25000, img: IMG_TOPPING },
+      { id: 36, name: "Ayam Sambal Matah", category: "Tambahan Topping", price: 22000, img: IMG_TOPPING },
+      { id: 37, name: "Ayam Steam", category: "Tambahan Topping", price: 20000, img: IMG_TOPPING },
+      { id: 38, name: "Ayam Mercon", category: "Tambahan Topping", price: 17000, img: IMG_TOPPING },
+      { id: 39, name: "Ayam Jamur", category: "Tambahan Topping", price: 17000, img: IMG_TOPPING },
+      { id: 40, name: "Kulit Karamel", category: "Tambahan Topping", price: 17000, img: IMG_TOPPING },
+      { id: 41, name: "Truffle Beef", category: "Tambahan Topping", price: 31000, img: IMG_TOPPING },
+
+      // [Minuman]
+      { id: 42, name: "Teh Melati", category: "Minuman", price: 15000, img: IMG_DRINK },
+      { id: 43, name: "Teh Susu", category: "Minuman", price: 20000, img: IMG_DRINK },
+      { id: 44, name: "Teh Susu Jelly", category: "Minuman", price: 23000, img: IMG_DRINK },
+      { id: 45, name: "Lemongrass Tea", category: "Minuman", price: 17000, img: IMG_DRINK },
+      { id: 46, name: "Lychee Tea", category: "Minuman", price: 22000, img: IMG_DRINK },
+      { id: 47, name: "Peach Tea", category: "Minuman", price: 22000, img: IMG_DRINK },
+      { id: 48, name: "Lemon Tea", category: "Minuman", price: 22000, img: IMG_DRINK },
+      { id: 49, name: "Kopi Hitam", category: "Minuman", price: 18000, img: IMG_DRINK },
+      { id: 50, name: "Kopi Susu", category: "Minuman", price: 22000, img: IMG_DRINK },
+      { id: 51, name: "Kopi Susu Jelly", category: "Minuman", price: 25000, img: IMG_DRINK },
+      { id: 52, name: "Badak", category: "Minuman", price: 20000, img: IMG_DRINK },
+      { id: 53, name: "Badak Susu", category: "Minuman", price: 25000, img: IMG_DRINK },
+      { id: 54, name: "Matcha", category: "Minuman", price: 28000, img: IMG_DRINK },
+      { id: 55, name: "Soda Gembira", category: "Minuman", price: 28000, img: IMG_DRINK },
+      { id: 56, name: "Mineral Water", category: "Minuman", price: 12000, img: IMG_DRINK },
+      { id: 57, name: "Susu Kental Manis", category: "Minuman", price: 5000, img: IMG_DRINK },
+    ];
+
+    let activeCategory = "Semua";
+    let searchQuery = "";
+    let cart = [];
+    let orderType = "Dine-in";
+    let toastTimeout = null;
+
+    const itemSelections = {};
+    MENU_ITEMS.forEach((item) => {
+      itemSelections[item.id] = {
+        sizeIndex: item.sizes ? 0 : null,
+        mie: item.mieOptions ? item.mieOptions[0] : null,
+        karbo: item.karboOptions ? item.karboOptions[0] : null,
+        sambal: item.sambalOptions ? item.sambalOptions[0] : null,
+      };
+    });
+
+    function formatRupiah(amount) {
+      return "Rp " + Number(amount || 0).toLocaleString("id-ID");
+    }
+
+    function getItemPrice(item) {
+      if (item.sizes && item.sizes.length > 0) {
+        return item.sizes[itemSelections[item.id]?.sizeIndex || 0].price;
+      }
+      return item.price;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      const toastText = document.getElementById("toastText");
+      if (!toast || !toastText) return;
+      toastText.textContent = msg;
+      toast.classList.remove("opacity-0", "-translate-y-3");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove("opacity-100", "translate-y-0");
+        toast.classList.add("opacity-0", "-translate-y-3");
+      }, 1700);
+    }
+
+    function getBadgeClass(badge) {
+      if (badge === "Best Seller" || badge === "Pedas" || badge === "Viral") return "bg-[#DC2626] text-white";
+      if (badge === "Hemat") return "bg-[#16A34A] text-white";
+      if (badge === "Premium") return "bg-charcoal text-mustard";
+      if (badge === "Favorit") return "bg-amber-500 text-charcoal";
+      return "bg-stone-800 text-white";
+    }
+
+    function renderCategoryTabs() {
+      const container = document.getElementById("categoryTabs");
+      if (!container) return;
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const active = cat === activeCategory;
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat}')"
+            class="active:scale-95 transition shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold cursor-pointer ${
+              active
+                ? "bg-charcoal text-mustard shadow-sm"
+                : "bg-white text-warmgray hover:text-charcoal border border-stone-200"
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategoryTabs();
+      renderMenuGrid();
+    }
+
+    function handleSearch(val) {
+      searchQuery = (val || "").trim().toLowerCase();
+      renderMenuGrid();
+    }
+
+    function setItemOption(itemId, key, value) {
+      if (!itemSelections[itemId]) return;
+      itemSelections[itemId][key] = value;
+      renderMenuGrid();
+    }
+
+    function renderMenuGrid() {
+      const grid = document.getElementById("menuGrid");
+      const emptyBox = document.getElementById("emptyResult");
+      if (!grid) return;
+
+      const filtered = MENU_ITEMS.filter((item) => {
+        const matchCat = activeCategory === "Semua" || item.category === activeCategory;
+        const matchSearch =
+          !searchQuery ||
+          item.name.toLowerCase().includes(searchQuery) ||
+          item.category.toLowerCase().includes(searchQuery);
+        return matchCat && matchSearch;
+      });
+
+      if (emptyBox) {
+        emptyBox.classList.toggle("hidden", filtered.length > 0);
+      }
+
+      grid.innerHTML = filtered.map((item) => {
+        const sel = itemSelections[item.id] || {};
+        const price = getItemPrice(item);
+
+        const sizeHTML = item.sizes
+          ? `
+            <div class="mt-2.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-warmgray mb-1">Ukuran:</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${item.sizes.map((s, idx) => `
+                  <button type="button" onclick="setItemOption(${item.id}, 'sizeIndex', ${idx})" class="active:scale-95 transition px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer ${sel.sizeIndex === idx ? "bg-charcoal text-mustard font-bold" : "bg-cream text-warmgray hover:text-charcoal border border-stone-200"}">${s.label}</button>
+                `).join("")}
+              </div>
+            </div>
+          `
+          : "";
+
+        const mieHTML = item.mieOptions
+          ? `
+            <div class="mt-2.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-warmgray mb-1">Pilih Mie:</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${item.mieOptions.map((opt) => `
+                  <button type="button" onclick="setItemOption(${item.id}, 'mie', '${opt}')" class="active:scale-95 transition px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer ${sel.mie === opt ? "bg-mustard text-charcoal font-bold ring-1 ring-amberdark" : "bg-cream text-warmgray hover:text-charcoal border border-stone-200"}">${opt}</button>
+                `).join("")}
+              </div>
+            </div>
+          `
+          : "";
+
+        const karboHTML = item.karboOptions
+          ? `
+            <div class="mt-2.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-warmgray mb-1">Pilih Karbo:</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${item.karboOptions.map((opt) => `
+                  <button type="button" onclick="setItemOption(${item.id}, 'karbo', '${opt}')" class="active:scale-95 transition px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer ${sel.karbo === opt ? "bg-mustard text-charcoal font-bold ring-1 ring-amberdark" : "bg-cream text-warmgray hover:text-charcoal border border-stone-200"}">${opt}</button>
+                `).join("")}
+              </div>
+            </div>
+          `
+          : "";
+
+        const sambalHTML = item.sambalOptions
+          ? `
+            <div class="mt-2.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-warmgray mb-1">Pilih Sambal:</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${item.sambalOptions.map((opt) => `
+                  <button type="button" onclick="setItemOption(${item.id}, 'sambal', '${opt}')" class="active:scale-95 transition px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer ${sel.sambal === opt ? "bg-[#DC2626] text-white font-bold" : "bg-cream text-warmgray hover:text-charcoal border border-stone-200"}">${opt}</button>
+                `).join("")}
+              </div>
+            </div>
+          `
+          : "";
+
+        return `
+          <article class="bg-white rounded-2xl border border-stone-200/90 hover:border-amber-400 shadow-lg shadow-amber-900/5 transition-all duration-300 overflow-hidden flex flex-col justify-between group">
+            <div>
+              <div class="relative aspect-square overflow-hidden bg-stone-100">
+                <img src="${item.img}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                ${item.badge ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-extrabold shadow ${getBadgeClass(item.badge)}">${item.badge}</span>` : ""}
+              </div>
+
+              <div class="p-4 sm:p-5">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-amberdark bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200/60">
+                  ${item.category}
+                </span>
+                <h3 class="font-display font-extrabold text-base sm:text-lg text-charcoal leading-snug mt-1.5">
+                  ${item.name}
+                </h3>
+                ${sizeHTML}
+                ${mieHTML}
+                ${karboHTML}
+                ${sambalHTML}
+              </div>
+            </div>
+
+            <div class="px-4 pb-4 sm:px-5 sm:pb-5 pt-3 border-t border-stone-100 flex items-center justify-between gap-3">
+              <span class="font-display font-extrabold text-base sm:text-lg text-charcoal">
+                ${formatRupiah(price)}
+              </span>
+              <button
+                type="button"
+                onclick="addToCart(${item.id})"
+                class="active:scale-95 transition bg-charcoal hover:bg-stone-800 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl cursor-pointer shrink-0"
+              >
+                + Tambah
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function addToCart(itemId) {
+      const product = MENU_ITEMS.find((m) => m.id === itemId);
+      if (!product) return;
+
+      const sel = itemSelections[itemId] || {};
+      const price = getItemPrice(product);
+
+      const parts = [];
+      if (product.sizes) parts.push(product.sizes[sel.sizeIndex || 0].label);
+      if (sel.mie) parts.push(`Mie ${sel.mie}`);
+      if (sel.karbo) parts.push(sel.karbo);
+      if (sel.sambal) parts.push(`Sambal ${sel.sambal}`);
+
+      const variantText = parts.join(", ");
+      const cartKey = `${product.id}|${variantText}`;
+
+      const existing = cart.find((c) => c.key === cartKey);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key: cartKey,
+          id: product.id,
+          name: product.name,
+          category: product.category,
+          price,
+          variantText,
+          qty: 1,
+        });
+      }
+
+      updateCartUI();
+      showToast("✓ Berhasil ditambahkan ke keranjang");
+    }
+
+    function updateQty(key, delta) {
+      const idx = cart.findIndex((c) => c.key === key);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      const fabCount = document.getElementById("fabCartCount");
+      const fabTotal = document.getElementById("fabCartTotal");
+      const cartTotal = document.getElementById("cartTotalText");
+      if (fabCount) fabCount.textContent = totalQty;
+      if (fabTotal) fabTotal.textContent = formatRupiah(totalPrice);
+      if (cartTotal) cartTotal.textContent = formatRupiah(totalPrice);
+
+      const container = document.getElementById("cartItemsContainer");
+      const formBox = document.getElementById("checkoutFormBox");
+      if (!container || !formBox) return;
+
+      if (cart.length === 0) {
+        formBox.classList.add("hidden");
+        container.innerHTML = `
+          <div class="bg-white border border-stone-200 rounded-2xl p-8 text-center">
+            <p class="font-display font-bold text-charcoal mb-1">Keranjang masih kosong</p>
+            <p class="text-xs text-warmgray">Pilih menu lalu klik "+ Tambah".</p>
+          </div>
+        `;
+        return;
+      }
+
+      formBox.classList.remove("hidden");
+      container.innerHTML = cart.map((item) => {
+        const safeKey = item.key.replace(/'/g, "\\'");
+        return `
+          <div class="bg-white border border-stone-200 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <h3 class="font-display font-bold text-sm text-charcoal leading-snug">${item.name}</h3>
+              ${item.variantText ? `<span class="inline-block text-[11px] font-semibold bg-amber-100 text-amberdark px-2 py-0.5 rounded-md mt-1">${item.variantText}</span>` : ""}
+              <div class="text-xs font-bold text-charcoal mt-1">${formatRupiah(item.price * item.qty)}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="updateQty('${safeKey}', -1)" class="w-7 h-7 rounded-lg bg-stone-100 hover:bg-stone-200 font-bold text-charcoal flex items-center justify-center cursor-pointer">-</button>
+              <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
+              <button type="button" onclick="updateQty('${safeKey}', 1)" class="w-7 h-7 rounded-lg bg-mustard hover:bg-amberdark font-bold text-charcoal flex items-center justify-center cursor-pointer">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setOrderType(type) {
+      orderType = type;
+      document.querySelectorAll(".order-type-btn").forEach((btn) => {
+        const active = btn.dataset.ordertype === type;
+        btn.className = `order-type-btn py-2 px-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+          active ? "bg-charcoal text-white border-charcoal" : "bg-white text-charcoal border-stone-300 hover:bg-stone-50"
+        }`;
+      });
+    }
+
+    function openCart() {
+      const overlay = document.getElementById("cartOverlay");
+      const drawer = document.getElementById("cartDrawer");
+      if (!overlay || !drawer) return;
+      overlay.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        overlay.classList.remove("opacity-0");
+        overlay.classList.add("opacity-100");
+        drawer.classList.remove("translate-x-full");
+      });
+    }
+
+    function closeCart() {
+      const overlay = document.getElementById("cartOverlay");
+      const drawer = document.getElementById("cartDrawer");
+      if (!overlay || !drawer) return;
+      overlay.classList.remove("opacity-100");
+      overlay.classList.add("opacity-0");
+      drawer.classList.add("translate-x-full");
+      setTimeout(() => overlay.classList.add("hidden"), 300);
+    }
+
+    function sendOrderToWhatsApp() {
+      if (cart.length === 0) {
+        showToast("Tambahkan menu terlebih dahulu");
+        return;
+      }
+      const nameInput = document.getElementById("customerName");
+      const noteInput = document.getElementById("customerNote");
+      const customerName = nameInput ? nameInput.value.trim() : "";
+      const customerNote = noteInput ? noteInput.value.trim() : "";
+
+      if (!customerName) {
+        showToast("Isi nama pemesan terlebih dahulu");
+        if (nameInput) nameInput.focus();
+        return;
+      }
+
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const itemLines = cart.map((item, idx) => {
+        const vInfo = item.variantText ? ` (${item.variantText})` : "";
+        return `${idx + 1}. ${item.name}${vInfo} x${item.qty} - ${formatRupiah(item.price * item.qty)}`;
+      }).join("\n");
+
+      const message = [
+        "Halo *FOOK_INC* Medan, saya mau pesan:",
+        "",
+        `*Nama:* ${customerName}`,
+        `*Tipe Pesanan:* ${orderType}`,
+        "",
+        "*Rincian Pesanan:*",
+        itemLines,
+        "",
+        `*Total Pesanan:* ${formatRupiah(totalPrice)}`,
+        `*Catatan:* ${customerNote || "-"}`,
+      ].join("\n");
+
+      const cleanNum = WA_NUMBER.replace(/\D/g, "");
+      const waUrl = `https://wa.me/${cleanNum}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    }
+
+    function initMenuPage() {
+      renderCategoryTabs();
+      renderMenuGrid();
+      updateCartUI();
+      if (window.AOS) {
+        AOS.init({
+          duration: 700,
+          easing: "ease-out-cubic",
+          once: true,
+        });
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initMenuPage);
+    } else {
+      initMenuPage();
+    }
+  </script>
+</body>
+</html>
