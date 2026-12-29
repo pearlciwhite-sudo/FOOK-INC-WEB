@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Menu &amp; Order — FOOK_INC Medan</title>
+  <title>Menu, Rakit Mangkok &amp; Reservasi — FOOK_INC Medan</title>
 
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -39,10 +39,28 @@
   <style>
     body {
       background-color: #FAF8F5;
-      background-image: radial-gradient(rgba(28, 25, 23, 0.08) 1px, transparent 1px);
-      background-size: 20px 20px;
+      background-image:
+        radial-gradient(rgba(28, 25, 23, 0.045) 1px, transparent 1px),
+        linear-gradient(45deg, rgba(217, 119, 6, 0.04) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(217, 119, 6, 0.04) 25%, transparent 25%);
+      background-size: 20px 20px, 44px 44px, 44px 44px;
+      background-position: 0 0, 0 0, 22px 22px;
       color: #1C1917;
       overflow-x: hidden;
+    }
+
+    .oriental-frame {
+      position: relative;
+      border: 1.5px solid #F59E0B;
+    }
+
+    .oriental-frame::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px dashed rgba(217, 119, 6, 0.45);
+      border-radius: 0.85rem;
+      pointer-events: none;
     }
 
     .no-scrollbar::-webkit-scrollbar {
@@ -64,80 +82,161 @@
     </div>
   </div>
 
-  <!-- Navbar Konsisten -->
+  <!-- Navbar Konsisten + Status Buka/Tutup WIB -->
   <header class="sticky top-0 z-40 backdrop-blur-md bg-[#FAF8F5]/90 border-b border-stone-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-16 py-2 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
         <a href="index.html" class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-charcoal shrink-0">
           FOOK_INC
         </a>
-        <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#16A34A] text-white tracking-wide shrink-0">
-          100% HALAL
+        <span id="openStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-[#16A34A] border border-emerald-500/25">
+          <span class="w-2 h-2 rounded-full bg-[#16A34A] animate-pulse"></span>
+          <span>Memeriksa jam WIB...</span>
         </span>
       </div>
 
-      <nav class="flex items-center gap-1.5 sm:gap-5 text-xs sm:text-sm font-semibold">
-        <a href="index.html" class="text-warmgray hover:text-charcoal px-2 py-1 rounded-lg transition">
+      <nav class="flex items-center gap-1 sm:gap-4 text-xs sm:text-sm font-semibold">
+        <a href="index.html" class="text-warmgray hover:text-charcoal px-2.5 py-1 rounded-lg transition">
           Beranda
         </a>
-        <a href="menu.html" class="text-charcoal font-bold px-2 py-1 rounded-lg bg-amber-100/80">
+        <a href="menu.html" class="text-charcoal font-bold px-2.5 py-1 rounded-lg bg-amber-100/90">
           Menu &amp; Order
         </a>
-        <a href="index.html#lokasi" class="text-warmgray hover:text-charcoal px-2 py-1 rounded-lg transition">
+        <a href="index.html#lokasi" class="text-warmgray hover:text-charcoal px-2.5 py-1 rounded-lg transition">
           Lokasi
         </a>
       </nav>
     </div>
   </header>
 
-  <!-- 1. Header Menu & Pencarian Cepat -->
-  <section class="pt-7 pb-4">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-7 space-y-10">
+
+    <!-- Bagian A: Rakit Mangkok Impianmu (Custom Bowl Builder) -->
+    <section class="oriental-frame bg-white rounded-3xl p-5 sm:p-8 shadow-lg shadow-amber-900/5 relative z-10" data-aos="fade-up" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
         <div>
-          <a href="index.html" class="inline-flex items-center gap-1 text-xs font-bold text-amberdark hover:underline mb-1">
-            ← Kembali ke Beranda
-          </a>
-          <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-charcoal">
-            Menu &amp; Paket FOOK_INC
+          <span class="text-xs font-bold uppercase tracking-widest text-amberdark">Custom Bowl Builder</span>
+          <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-charcoal mt-0.5">
+            🍜 Rakit Mangkok Impianmu
           </h1>
         </div>
-        <div class="text-xs text-warmgray bg-white border border-stone-200 px-3.5 py-2 rounded-xl self-start sm:self-auto">
-          <strong class="text-charcoal">100% Halal</strong> • Jl. Biduk No. 8, Medan
+        <span class="text-xs font-bold bg-[#16A34A]/10 text-[#16A34A] px-3 py-1 rounded-full self-start sm:self-auto">
+          100% Halal • Racikan Sendiri
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Langkah 1: Pilih Base -->
+        <div class="lg:col-span-5 bg-cream/80 border border-stone-200 rounded-2xl p-4 sm:p-5">
+          <h2 class="font-display font-extrabold text-base text-charcoal mb-1">
+            Langkah 1: Pilih Base (Wajib Pilih 1)
+          </h2>
+          <p class="text-xs text-warmgray mb-3">Tentukan dasar mangkuk atau porsi nasi favoritmu.</p>
+          <div id="customBaseOptions" class="space-y-2"></div>
+        </div>
+
+        <!-- Langkah 2: Pilih Tambahan Topping -->
+        <div class="lg:col-span-7 bg-cream/80 border border-stone-200 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <h2 class="font-display font-extrabold text-base text-charcoal mb-1">
+              Langkah 2: Pilih Tambahan Topping (Bisa Centang &gt; 1)
+            </h2>
+            <p class="text-xs text-warmgray mb-3">Kombinasikan topping sesukamu untuk melengkapi mangkuk.</p>
+            <div id="customToppingOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-xs text-warmgray font-semibold">Total Racikan Mangkok</div>
+              <div id="customBowlTotal" class="font-display font-extrabold text-xl text-charcoal">Rp 15.000</div>
+            </div>
+            <button
+              type="button"
+              onclick="addCustomBowlToCart()"
+              class="active:scale-95 transition bg-mustard hover:bg-amberdark text-charcoal font-display font-extrabold text-sm px-5 py-3 rounded-xl shadow cursor-pointer"
+            >
+              + Masukkan Racikan ke Keranjang
+            </button>
+          </div>
         </div>
       </div>
+    </section>
 
-      <!-- Search Bar Real-Time -->
-      <div class="relative mb-4">
-        <input
-          id="searchInput"
-          type="text"
-          oninput="handleSearch(this.value)"
-          placeholder="Cari menu... contoh: moza, bundling, badak, katsu"
-          class="w-full px-4 py-3.5 rounded-2xl bg-white border border-stone-300 text-sm text-charcoal shadow-sm focus:outline-none focus:border-amberdark"
-        />
+    <!-- Bagian B: Bingung Mau Makan Apa? (Menu Spinner) -->
+    <section class="bg-charcoal text-white rounded-3xl p-5 sm:p-7 shadow-xl border border-stone-800" data-aos="fade-up" data-aos-delay="100" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-mustard">
+            🎲 Bingung Mau Makan Apa?
+          </span>
+          <h2 class="font-display font-extrabold text-xl sm:text-2xl text-white">
+            Menu Spinner — Acak Rekomendasi Buatku!
+          </h2>
+          <p class="text-xs sm:text-sm text-stone-300">
+            Dapatkan kombinasi acak <strong>1 Menu Utama + Jenis Mie</strong> dan <strong>1 Minuman Segar</strong> secara instan.
+          </p>
+
+          <div id="spinnerResultBox" class="mt-3 bg-stone-900 border border-amber-400/35 rounded-2xl p-4 hidden">
+            <div class="text-xs font-bold text-mustard uppercase tracking-wider mb-1">Rekomendasi Terpilih</div>
+            <div id="spinnerComboText" class="font-display font-extrabold text-base sm:text-lg text-white"></div>
+            <div id="spinnerPriceText" class="text-sm font-bold text-amber-400 mt-1"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
+          <button
+            type="button"
+            onclick="spinRecommendation()"
+            class="active:scale-95 transition bg-mustard hover:bg-amberdark text-charcoal font-display font-extrabold text-sm px-5 py-3 rounded-xl cursor-pointer"
+          >
+            Acak Rekomendasi Buatku!
+          </button>
+          <button
+            id="spinnerAddBtn"
+            type="button"
+            onclick="addSpinnerComboToCart()"
+            class="hidden active:scale-95 transition bg-white hover:bg-stone-100 text-charcoal font-display font-extrabold text-sm px-5 py-3 rounded-xl cursor-pointer"
+          >
+            + Masukkan Paket ke Keranjang
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian C & D: Pencarian, Tab Kategori & Daftar 57 Menu Asli -->
+    <section class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amberdark">Buku Menu Resmi</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-charcoal">
+            Daftar Lengkap 57 Menu FOOK_INC
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-warmgray">Pilih varian lalu klik <strong>+ Tambah</strong>.</p>
       </div>
 
-      <!-- Sticky Category Tabs -->
-      <div id="categoryTabs" class="sticky top-16 z-30 bg-[#FAF8F5]/95 backdrop-blur-sm py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-stone-200/70"></div>
-    </div>
-  </section>
+      <input
+        id="searchInput"
+        type="text"
+        oninput="handleSearch(this.value)"
+        placeholder="Cari menu... contoh: moza, bundling, badak, mercon, onsen"
+        class="w-full px-4 py-3.5 rounded-2xl bg-white border border-stone-300 text-sm text-charcoal shadow-sm focus:outline-none focus:border-amberdark"
+      />
 
-  <!-- 2. Daftar 57 Menu Asli FOOK_INC -->
-  <main class="py-6">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div id="categoryTabs" class="sticky top-16 z-30 bg-[#FAF8F5]/95 backdrop-blur-sm py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-stone-200/70"></div>
+
       <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
-      <div id="emptyResult" class="hidden bg-white border border-stone-200 rounded-2xl p-10 text-center mt-4">
+      <div id="emptyResult" class="hidden bg-white border border-stone-200 rounded-2xl p-10 text-center">
         <p class="font-display font-bold text-charcoal mb-1">Menu tidak ditemukan</p>
         <p class="text-xs text-warmgray">Coba kata kunci lain atau pilih tab kategori "Semua".</p>
       </div>
-    </div>
+    </section>
   </main>
 
-  <!-- 3. Tombol Keranjang Melayang -->
+  <!-- Bagian E: Tombol Keranjang Melayang -->
   <button
     onclick="openCart()"
-    aria-label="Buka Keranjang Pesanan"
+    aria-label="Buka Keranjang dan Reservasi"
     class="fixed bottom-5 right-5 z-40 active:scale-95 transition flex items-center gap-2.5 bg-mustard hover:bg-amberdark text-charcoal font-display font-extrabold px-4 py-3 rounded-2xl shadow-2xl border border-amber-300 cursor-pointer"
   >
     <span class="text-lg leading-none">🛒</span>
@@ -153,12 +252,12 @@
   <!-- Backdrop Overlay -->
   <div id="cartOverlay" onclick="closeCart()" class="fixed inset-0 bg-black/50 backdrop-blur-[2px] z-50 hidden opacity-0 transition-opacity duration-300"></div>
 
-  <!-- Slide-Over Cart Drawer -->
+  <!-- Slide-Over Cart Drawer + Reservasi Meja -->
   <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream z-50 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col border-l border-stone-200">
     <div class="px-5 py-4 bg-white border-b border-stone-200 flex items-center justify-between">
       <div>
-        <h2 class="font-display font-extrabold text-lg text-charcoal">Keranjang Pesanan</h2>
-        <p class="text-xs text-warmgray">FOOK_INC • Checkout ke WhatsApp</p>
+        <h2 class="font-display font-extrabold text-lg text-charcoal">Keranjang &amp; Checkout</h2>
+        <p class="text-xs text-warmgray">FOOK_INC • Order &amp; Reservasi ke WhatsApp</p>
       </div>
       <button onclick="closeCart()" class="w-9 h-9 rounded-xl bg-stone-100 hover:bg-stone-200 text-charcoal font-bold flex items-center justify-center cursor-pointer">
         ✕
@@ -173,16 +272,57 @@
           <label class="block text-xs font-bold uppercase tracking-wider text-warmgray mb-2">
             Tipe Pesanan
           </label>
-          <div class="grid grid-cols-3 gap-2">
-            <button type="button" data-ordertype="Dine-in" onclick="setOrderType('Dine-in')" class="order-type-btn py-2 px-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-charcoal text-white border-charcoal">
-              Dine-in
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button type="button" data-ordertype="Reserved" onclick="setOrderType('Reserved')" class="order-type-btn py-2 px-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-charcoal text-white border-charcoal">
+              Reserved (Reservasi Meja)
             </button>
             <button type="button" data-ordertype="Takeaway" onclick="setOrderType('Takeaway')" class="order-type-btn py-2 px-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-white text-charcoal border-stone-300 hover:bg-stone-50">
-              Takeaway
+              Takeaway (Bungkus)
             </button>
             <button type="button" data-ordertype="Delivery" onclick="setOrderType('Delivery')" class="order-type-btn py-2 px-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-white text-charcoal border-stone-300 hover:bg-stone-50">
               Delivery
             </button>
+          </div>
+        </div>
+
+        <!-- Form Dinamis Jika Reserved Dipilih -->
+        <div id="reservedFields" class="bg-amber-50/90 border border-amber-300 rounded-xl p-3.5 space-y-3">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-amberdark">
+            Detail Reservasi Meja
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-charcoal mb-1.5">
+              Jumlah Orang <span class="text-[#DC2626]">*</span>
+            </label>
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              <button type="button" onclick="setGuestPreset(1)" class="guest-preset-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white border border-stone-300 hover:border-amberdark cursor-pointer">1 Org</button>
+              <button type="button" onclick="setGuestPreset(2)" class="guest-preset-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-charcoal text-mustard border border-charcoal cursor-pointer">2 Org</button>
+              <button type="button" onclick="setGuestPreset(4)" class="guest-preset-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white border border-stone-300 hover:border-amberdark cursor-pointer">4 Org</button>
+              <button type="button" onclick="setGuestPreset(6)" class="guest-preset-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white border border-stone-300 hover:border-amberdark cursor-pointer">6+ Org</button>
+            </div>
+            <input
+              id="guestCount"
+              type="number"
+              min="1"
+              max="50"
+              value="2"
+              class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-sm text-charcoal focus:outline-none focus:border-amberdark"
+            />
+          </div>
+
+          <div>
+            <label for="arrivalTime" class="block text-xs font-bold text-charcoal mb-1">
+              Jam Kedatangan (08:00 – 20:30 WIB) <span class="text-[#DC2626]">*</span>
+            </label>
+            <input
+              id="arrivalTime"
+              type="time"
+              min="08:00"
+              max="20:30"
+              value="12:30"
+              class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-sm text-charcoal focus:outline-none focus:border-amberdark"
+            />
           </div>
         </div>
 
@@ -205,7 +345,7 @@
           <textarea
             id="customerNote"
             rows="2"
-            placeholder="Contoh: kuah dipisah, level pedas sedang, atau alamat antar..."
+            placeholder="Contoh: kuah dipisah, dekat colokan, atau alamat antar..."
             class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-cream/60 text-sm text-charcoal focus:outline-none focus:border-amberdark"
           ></textarea>
         </div>
@@ -230,6 +370,7 @@
   <script>
     // Nomor WhatsApp resmi FOOK_INC (08116780886 dalam format internasional)
     const WA_NUMBER = "628116780886";
+    const CART_STORAGE_KEY = "fook_inc_cart_v1";
 
     const CATEGORIES = [
       "Semua",
@@ -239,6 +380,27 @@
       "Snack",
       "Tambahan Topping",
       "Minuman",
+    ];
+
+    const CUSTOM_BASES = [
+      { id: "base-mie-halus", label: "Mie Polos Halus", price: 15000 },
+      { id: "base-mie-kasar", label: "Mie Polos Kasar", price: 15000 },
+      { id: "base-mie-karet", label: "Mie Polos Karet", price: 15000 },
+      { id: "base-nasi-putih", label: "Nasi Putih", price: 8000 },
+    ];
+
+    const CUSTOM_TOPPINGS = [
+      { id: "top-onsen", label: "Telur Onsen", price: 10000, badgeText: "+10K" },
+      { id: "top-bakso-kuah-2", label: "Bakso Kuah 2 pcs", price: 10000, badgeText: "+10K" },
+      { id: "top-bakso-goreng-1", label: "Bakso Goreng 1 pcs", price: 11000, badgeText: "+11K" },
+      { id: "top-pangsit-kuah-1", label: "Pangsit Kuah 1 pcs", price: 8000, badgeText: "+8K" },
+      { id: "top-ayam-jamur", label: "Ayam Jamur", price: 17000, badgeText: "+17K" },
+      { id: "top-ayam-mercon", label: "Ayam Mercon", price: 17000, badgeText: "+17K" },
+      { id: "top-kulit-karamel", label: "Kulit Karamel", price: 17000, badgeText: "+17K" },
+      { id: "top-ayam-steam", label: "Ayam Steam", price: 20000, badgeText: "+20K" },
+      { id: "top-ayam-matah", label: "Ayam Sambal Matah", price: 22000, badgeText: "+22K" },
+      { id: "top-ayam-katsu", label: "Ayam Katsu", price: 25000, badgeText: "+25K" },
+      { id: "top-truffle-beef", label: "Truffle Beef", price: 31000, badgeText: "+31K" },
     ];
 
     const IMG_MIE = "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=700&q=80";
@@ -323,9 +485,17 @@
     let activeCategory = "Semua";
     let searchQuery = "";
     let cart = [];
-    let orderType = "Dine-in";
+    let orderType = "Reserved";
     let toastTimeout = null;
 
+    // Custom bowl state
+    let selectedCustomBaseId = CUSTOM_BASES[0].id;
+    let selectedCustomToppingIds = [];
+
+    // Spinner state
+    let currentSpinnerCombo = null;
+
+    // Item variant state
     const itemSelections = {};
     MENU_ITEMS.forEach((item) => {
       itemSelections[item.id] = {
@@ -340,11 +510,48 @@
       return "Rp " + Number(amount || 0).toLocaleString("id-ID");
     }
 
-    function getItemPrice(item) {
-      if (item.sizes && item.sizes.length > 0) {
-        return item.sizes[itemSelections[item.id]?.sizeIndex || 0].price;
+    function getWIBTimeParts() {
+      const formatter = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Jakarta",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      });
+      const parts = formatter.formatToParts(new Date());
+      const hour = parseInt(parts.find((p) => p.type === "hour")?.value || "0", 10);
+      const minute = parseInt(parts.find((p) => p.type === "minute")?.value || "0", 10);
+      return { totalMinutes: hour * 60 + minute };
+    }
+
+    function updateOpenStatusBadge() {
+      const badge = document.getElementById("openStatusBadge");
+      if (!badge) return;
+      const { totalMinutes } = getWIBTimeParts();
+      const isOpen = totalMinutes >= 8 * 60 && totalMinutes < 21 * 60;
+
+      if (isOpen) {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-[#16A34A] border border-emerald-500/25";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#16A34A] animate-pulse"></span><span>Sedang Buka • Tutup 21.00 WIB</span>`;
+      } else {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-100 text-[#DC2626] border border-red-500/25";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#DC2626]"></span><span>Tutup • Buka 08.00 WIB (Bisa Pre-Order / Reserved)</span>`;
       }
-      return item.price;
+    }
+
+    function saveCartToStorage() {
+      try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+      } catch (e) {}
+    }
+
+    function loadCartFromStorage() {
+      try {
+        const raw = localStorage.getItem(CART_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        cart = Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        cart = [];
+      }
     }
 
     function showToast(msg) {
@@ -359,6 +566,161 @@
         toast.classList.remove("opacity-100", "translate-y-0");
         toast.classList.add("opacity-0", "-translate-y-3");
       }, 1700);
+    }
+
+    // Custom Bowl Builder
+    function renderCustomBowlBuilder() {
+      const baseBox = document.getElementById("customBaseOptions");
+      const topBox = document.getElementById("customToppingOptions");
+      const totalEl = document.getElementById("customBowlTotal");
+      if (!baseBox || !topBox || !totalEl) return;
+
+      baseBox.innerHTML = CUSTOM_BASES.map((b) => {
+        const checked = b.id === selectedCustomBaseId;
+        return `
+          <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl border cursor-pointer transition ${
+            checked ? "bg-amber-50 border-amberdark font-bold" : "bg-white border-stone-200 hover:border-stone-300"
+          }">
+            <span class="flex items-center gap-2 text-xs sm:text-sm text-charcoal">
+              <input type="radio" name="customBase" ${checked ? "checked" : ""} onchange="selectCustomBase('${b.id}')" class="accent-amber-500" />
+              <span>${b.label}</span>
+            </span>
+            <span class="text-xs font-extrabold text-charcoal">${formatRupiah(b.price)}</span>
+          </label>
+        `;
+      }).join("");
+
+      topBox.innerHTML = CUSTOM_TOPPINGS.map((t) => {
+        const checked = selectedCustomToppingIds.includes(t.id);
+        return `
+          <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl border cursor-pointer transition ${
+            checked ? "bg-amber-50 border-amberdark font-bold" : "bg-white border-stone-200 hover:border-stone-300"
+          }">
+            <span class="flex items-center gap-2 text-xs text-charcoal">
+              <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleCustomTopping('${t.id}')" class="accent-amber-500 rounded" />
+              <span>${t.label}</span>
+            </span>
+            <span class="text-xs font-extrabold text-amberdark shrink-0">${t.badgeText}</span>
+          </label>
+        `;
+      }).join("");
+
+      const baseObj = CUSTOM_BASES.find((b) => b.id === selectedCustomBaseId) || CUSTOM_BASES[0];
+      const topSum = selectedCustomToppingIds.reduce((sum, id) => {
+        const found = CUSTOM_TOPPINGS.find((t) => t.id === id);
+        return sum + (found ? found.price : 0);
+      }, 0);
+      totalEl.textContent = formatRupiah(baseObj.price + topSum);
+    }
+
+    function selectCustomBase(id) {
+      selectedCustomBaseId = id;
+      renderCustomBowlBuilder();
+    }
+
+    function toggleCustomTopping(id) {
+      if (selectedCustomToppingIds.includes(id)) {
+        selectedCustomToppingIds = selectedCustomToppingIds.filter((item) => item !== id);
+      } else {
+        selectedCustomToppingIds.push(id);
+      }
+      renderCustomBowlBuilder();
+    }
+
+    function addCustomBowlToCart() {
+      const baseObj = CUSTOM_BASES.find((b) => b.id === selectedCustomBaseId) || CUSTOM_BASES[0];
+      const chosenToppings = selectedCustomToppingIds
+        .map((id) => CUSTOM_TOPPINGS.find((t) => t.id === id))
+        .filter(Boolean);
+
+      const topPrice = chosenToppings.reduce((sum, t) => sum + t.price, 0);
+      const totalPrice = baseObj.price + topPrice;
+      const topNames = chosenToppings.map((t) => t.label);
+      const detailText = `Base: ${baseObj.label}${topNames.length ? " + " + topNames.join(", ") : " (Tanpa topping tambahan)"}`;
+      const cartKey = `custom|${detailText}`;
+
+      const existing = cart.find((c) => c.key === cartKey);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key: cartKey,
+          id: "custom-bowl",
+          name: "Rakit Mangkok Impianmu",
+          category: "Custom Bowl",
+          price: totalPrice,
+          variantText: detailText,
+          qty: 1,
+        });
+      }
+
+      saveCartToStorage();
+      updateCartUI();
+      showToast("✓ Racikan mangkuk masuk keranjang");
+    }
+
+    // Menu Spinner
+    function spinRecommendation() {
+      const mainsWithMie = MENU_ITEMS.filter((m) => Array.isArray(m.mieOptions) && m.mieOptions.length > 0 && typeof m.price === "number");
+      const drinks = MENU_ITEMS.filter((m) => m.category === "Minuman");
+
+      const randomMain = mainsWithMie[Math.floor(Math.random() * mainsWithMie.length)];
+      const randomMie = randomMain.mieOptions[Math.floor(Math.random() * randomMain.mieOptions.length)];
+      const randomDrink = drinks[Math.floor(Math.random() * drinks.length)];
+
+      const comboPrice = randomMain.price + randomDrink.price;
+      currentSpinnerCombo = {
+        mainName: randomMain.name,
+        mie: randomMie,
+        drinkName: randomDrink.name,
+        price: comboPrice,
+      };
+
+      const box = document.getElementById("spinnerResultBox");
+      const comboText = document.getElementById("spinnerComboText");
+      const priceText = document.getElementById("spinnerPriceText");
+      const addBtn = document.getElementById("spinnerAddBtn");
+
+      if (box && comboText && priceText && addBtn) {
+        box.classList.remove("hidden");
+        addBtn.classList.remove("hidden");
+        comboText.textContent = `${randomMain.name} (Mie ${randomMie}) + ${randomDrink.name}`;
+        priceText.textContent = `Paket Rekomendasi: ${formatRupiah(comboPrice)}`;
+      }
+    }
+
+    function addSpinnerComboToCart() {
+      if (!currentSpinnerCombo) return;
+      const name = `Paket Spinner: ${currentSpinnerCombo.mainName} + ${currentSpinnerCombo.drinkName}`;
+      const variantText = `Mie ${currentSpinnerCombo.mie} + Minuman ${currentSpinnerCombo.drinkName}`;
+      const cartKey = `spinner|${name}|${variantText}`;
+
+      const existing = cart.find((c) => c.key === cartKey);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key: cartKey,
+          id: "spinner-combo",
+          name,
+          category: "Rekomendasi Spinner",
+          price: currentSpinnerCombo.price,
+          variantText,
+          qty: 1,
+        });
+      }
+
+      saveCartToStorage();
+      updateCartUI();
+      showToast("✓ Paket spinner masuk keranjang");
+    }
+
+    // Menu Catalog
+    function getItemPrice(item) {
+      if (item.sizes && item.sizes.length > 0) {
+        return item.sizes[itemSelections[item.id]?.sizeIndex || 0].price;
+      }
+      return item.price;
     }
 
     function getBadgeClass(badge) {
@@ -551,6 +913,7 @@
         });
       }
 
+      saveCartToStorage();
       updateCartUI();
       showToast("✓ Berhasil ditambahkan ke keranjang");
     }
@@ -560,6 +923,7 @@
       if (idx === -1) return;
       cart[idx].qty += delta;
       if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCartToStorage();
       updateCartUI();
     }
 
@@ -583,7 +947,7 @@
         container.innerHTML = `
           <div class="bg-white border border-stone-200 rounded-2xl p-8 text-center">
             <p class="font-display font-bold text-charcoal mb-1">Keranjang masih kosong</p>
-            <p class="text-xs text-warmgray">Pilih menu lalu klik "+ Tambah".</p>
+            <p class="text-xs text-warmgray">Pilih menu, rakit mangkuk, atau putar spinner lalu klik "+ Tambah".</p>
           </div>
         `;
         return;
@@ -617,6 +981,16 @@
           active ? "bg-charcoal text-white border-charcoal" : "bg-white text-charcoal border-stone-300 hover:bg-stone-50"
         }`;
       });
+
+      const reservedBox = document.getElementById("reservedFields");
+      if (reservedBox) {
+        reservedBox.classList.toggle("hidden", type !== "Reserved");
+      }
+    }
+
+    function setGuestPreset(count) {
+      const input = document.getElementById("guestCount");
+      if (input) input.value = count;
     }
 
     function openCart() {
@@ -646,6 +1020,7 @@
         showToast("Tambahkan menu terlebih dahulu");
         return;
       }
+
       const nameInput = document.getElementById("customerName");
       const noteInput = document.getElementById("customerNote");
       const customerName = nameInput ? nameInput.value.trim() : "";
@@ -655,6 +1030,29 @@
         showToast("Isi nama pemesan terlebih dahulu");
         if (nameInput) nameInput.focus();
         return;
+      }
+
+      let reservedLines = [];
+      if (orderType === "Reserved") {
+        const guestInput = document.getElementById("guestCount");
+        const timeInput = document.getElementById("arrivalTime");
+        const guests = parseInt(guestInput?.value || "0", 10);
+        const arrivalTime = timeInput?.value || "";
+
+        if (!guests || guests < 1) {
+          showToast("Isi jumlah orang untuk reservasi meja");
+          if (guestInput) guestInput.focus();
+          return;
+        }
+        if (!arrivalTime) {
+          showToast("Pilih jam kedatangan (08:00 – 20:30 WIB)");
+          if (timeInput) timeInput.focus();
+          return;
+        }
+        reservedLines = [
+          `*Jumlah Tamu:* ${guests} Orang`,
+          `*Jam Kedatangan:* ${arrivalTime} WIB`,
+        ];
       }
 
       const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
@@ -667,7 +1065,8 @@
         "Halo *FOOK_INC* Medan, saya mau pesan:",
         "",
         `*Nama:* ${customerName}`,
-        `*Tipe Pesanan:* ${orderType}`,
+        `*Tipe Pesanan:* ${orderType === "Reserved" ? "Reserved (Reservasi Meja)" : orderType}`,
+        ...reservedLines,
         "",
         "*Rincian Pesanan:*",
         itemLines,
@@ -682,9 +1081,14 @@
     }
 
     function initMenuPage() {
+      loadCartFromStorage();
+      updateOpenStatusBadge();
+      setInterval(updateOpenStatusBadge, 30000);
+      renderCustomBowlBuilder();
       renderCategoryTabs();
       renderMenuGrid();
       updateCartUI();
+
       if (window.AOS) {
         AOS.init({
           duration: 700,

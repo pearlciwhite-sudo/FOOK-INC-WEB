@@ -41,16 +41,21 @@
       scroll-behavior: smooth;
     }
 
+    /* Pola Geometri Oriental + Dot-Grid Halus (~4% opacity) di atas #FAF8F5 */
     body {
       background-color: #FAF8F5;
-      background-image: radial-gradient(rgba(28, 25, 23, 0.08) 1px, transparent 1px);
-      background-size: 20px 20px;
+      background-image:
+        radial-gradient(rgba(28, 25, 23, 0.045) 1px, transparent 1px),
+        linear-gradient(45deg, rgba(217, 119, 6, 0.04) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(217, 119, 6, 0.04) 25%, transparent 25%);
+      background-size: 20px 20px, 44px 44px, 44px 44px;
+      background-position: 0 0, 0 0, 22px 22px;
       color: #1C1917;
       overflow-x: hidden;
     }
 
     .hero-glow {
-      background: radial-gradient(circle at center, rgba(245, 158, 11, 0.28) 0%, rgba(217, 119, 6, 0.08) 45%, transparent 72%);
+      background: radial-gradient(circle at center, rgba(245, 158, 11, 0.3) 0%, rgba(217, 119, 6, 0.1) 45%, transparent 72%);
     }
 
     @keyframes floatSlow {
@@ -79,41 +84,48 @@
 
     .oriental-frame {
       position: relative;
-      border: 1px solid #E7E5E4;
+      border: 1.5px solid #F59E0B;
     }
 
     .oriental-frame::after {
       content: "";
       position: absolute;
       inset: 6px;
-      border: 1px dashed rgba(217, 119, 6, 0.35);
+      border: 1px solid rgba(217, 119, 6, 0.45);
       border-radius: 0.85rem;
       pointer-events: none;
+    }
+
+    .charcoal-lattice {
+      background-image: radial-gradient(rgba(245, 158, 11, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
     }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-amber-300 selection:text-stone-900">
 
-  <!-- Navbar Konsisten -->
-  <header id="navbar" class="sticky top-0 z-40 transition-all duration-300 backdrop-blur-md bg-[#FAF8F5]/85 border-b border-stone-200/70">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+  <!-- Navbar Glassmorphism + Status Buka/Tutup WIB -->
+  <header id="navbar" class="sticky top-0 z-40 transition-all duration-300 backdrop-blur-md bg-[#FAF8F5]/85 border-b border-stone-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-16 py-2 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
         <a href="index.html" class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-charcoal shrink-0">
           FOOK_INC
         </a>
-        <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#16A34A] text-white tracking-wide shrink-0">
-          100% HALAL
+        <span id="openStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-[#16A34A] border border-emerald-500/25">
+          <span class="w-2 h-2 rounded-full bg-[#16A34A] animate-pulse"></span>
+          <span>Memeriksa jam WIB...</span>
         </span>
       </div>
 
-      <nav class="flex items-center gap-1.5 sm:gap-5 text-xs sm:text-sm font-semibold">
-        <a href="index.html" class="text-charcoal font-bold px-2 py-1 rounded-lg bg-amber-100/80">
+      <nav class="flex items-center gap-1 sm:gap-4 text-xs sm:text-sm font-semibold">
+        <a href="index.html" class="text-charcoal font-bold px-2.5 py-1 rounded-lg bg-amber-100/90">
           Beranda
         </a>
-        <a href="menu.html" class="text-warmgray hover:text-charcoal px-2 py-1 rounded-lg transition">
-          Menu &amp; Order
+        <a href="menu.html" class="text-warmgray hover:text-charcoal px-2.5 py-1 rounded-lg transition flex items-center gap-1">
+          <span>Menu &amp; Order</span>
+          <span id="navCartBadge" class="bg-mustard text-charcoal font-extrabold text-[11px] px-1.5 py-0.2 rounded-md">0</span>
         </a>
-        <a href="index.html#lokasi" class="text-warmgray hover:text-charcoal px-2 py-1 rounded-lg transition">
+        <a href="index.html#lokasi" class="text-warmgray hover:text-charcoal px-2.5 py-1 rounded-lg transition">
           Lokasi
         </a>
       </nav>
@@ -122,7 +134,13 @@
 
   <!-- 1. Hero Section Asimetris -->
   <section class="relative pt-8 pb-14 sm:pt-12 sm:pb-20 overflow-hidden">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+    <!-- Ornamen garis halus sudut -->
+    <svg class="hidden md:block absolute top-8 left-6 w-20 h-20 text-amber-500/15 pointer-events-none" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+      <path d="M12 68C24 52 38 36 68 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <path d="M22 72C34 58 46 44 72 24" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" />
+    </svg>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
       <div class="lg:col-span-7 space-y-5 text-center lg:text-left" data-aos="fade-up" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
         <div class="inline-flex items-center gap-2 bg-[#16A34A]/10 text-[#16A34A] border border-[#16A34A]/25 px-3.5 py-1 rounded-full text-xs font-bold">
           100% HALAL • No Pork No Lard No Alcohol
@@ -133,12 +151,12 @@
         </h1>
 
         <p class="text-warmgray text-sm sm:text-base lg:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-          Nikmati sajian mie racikan homemade dengan konsep <strong class="text-charcoal font-semibold">Open Kitchen higienis</strong> dan pilihan tekstur mie yang bisa kamu sesuaikan sendiri—mulai dari suapan lembut sampai ekstra kenyal.
+          Sajian mie halal modern dengan <strong class="text-charcoal font-semibold">Open Kitchen higienis</strong>, racikan kuah &amp; bumbu homemade, serta kebebasan memilih tekstur mie dan merakit mangkuk sendiri.
         </p>
 
         <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
           <a href="menu.html" class="w-full sm:w-auto active:scale-95 transition inline-flex items-center justify-center gap-2 bg-mustard hover:bg-amberdark text-charcoal font-display font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-2xl shadow-lg shadow-amber-500/25">
-            Pesan Sekarang →
+            Pesan &amp; Reservasi →
           </a>
           <a href="#lokasi" class="w-full sm:w-auto active:scale-95 transition inline-flex items-center justify-center gap-2 bg-white hover:bg-stone-50 text-charcoal border border-stone-300 font-semibold text-sm sm:text-base px-6 py-3.5 rounded-2xl">
             Lihat Lokasi
@@ -150,7 +168,7 @@
         <div class="hero-glow absolute -inset-6 rounded-full pointer-events-none"></div>
 
         <div class="relative w-full max-w-sm sm:max-w-md animate-float-slow">
-          <div class="rounded-3xl overflow-hidden bg-white p-2.5 shadow-xl shadow-amber-900/10 border border-stone-200/80">
+          <div class="rounded-3xl overflow-hidden bg-white p-2.5 shadow-xl shadow-amber-900/10 border border-amber-400/50">
             <img
               src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=80"
               alt="Semangkuk mie halal FOOK_INC Medan"
@@ -158,7 +176,7 @@
             />
           </div>
 
-          <div class="bg-charcoal text-white rounded-2xl px-4 py-3 shadow-xl border border-amber-400/30 flex items-center gap-3 -mt-6 ml-4 mr-4 sm:ml-6 sm:mr-0 sm:w-fit relative z-10">
+          <div class="bg-charcoal text-white rounded-2xl px-4 py-3 shadow-xl border border-amber-400/40 flex items-center gap-3 -mt-6 ml-4 mr-4 sm:ml-6 sm:mr-0 sm:w-fit relative z-10">
             <div class="w-10 h-10 rounded-xl bg-mustard text-charcoal font-display font-extrabold flex items-center justify-center text-lg shrink-0">
               ★
             </div>
@@ -186,7 +204,7 @@
   </div>
 
   <!-- 3. Bagian "3 Pilihan Tekstur Mie Homemade" -->
-  <section class="py-14 sm:py-20">
+  <section class="py-14 sm:py-20 relative">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="max-w-2xl mb-10" data-aos="fade-up" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
         <span class="text-xs font-bold uppercase tracking-widest text-amberdark">Racikan Homemade</span>
@@ -194,59 +212,59 @@
           3 Pilihan Tekstur Mie Homemade
         </h2>
         <p class="text-warmgray text-sm sm:text-base mt-2">
-          Setiap jenis mie dibuat untuk menghadirkan sensasi gigitan berbeda sesuai selera makanmu.
+          Pilih tekstur mie yang paling cocok dengan gaya makanmu saat memesan di FOOK_INC.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="oriental-frame bg-white rounded-2xl p-6 shadow-lg shadow-amber-900/5 relative overflow-hidden" data-aos="fade-up" data-aos-delay="100" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
-          <span class="font-display font-extrabold text-6xl text-charcoal/[0.06] absolute top-2 right-4 select-none">01</span>
+          <span class="font-display font-extrabold text-6xl text-amber-500/15 absolute top-2 right-4 select-none">01</span>
           <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-md bg-amber-100 text-amberdark mb-3">Halus &amp; Lembut</span>
           <h3 class="font-display font-extrabold text-xl text-charcoal mb-2">Mie Halus</h3>
           <p class="text-warmgray text-sm leading-relaxed relative z-10">
-            Helainya halus dan tipis, mudah menyatu dengan bumbu serta kuah racikan sehingga terasa ringan dan nyaman di mulut.
+            Helainya halus dan tipis, menyerap bumbu serta kuah racikan dengan ringan dan lembut di setiap suapan.
           </p>
         </div>
 
         <div class="oriental-frame bg-white rounded-2xl p-6 shadow-lg shadow-amber-900/5 relative overflow-hidden" data-aos="fade-up" data-aos-delay="200" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
-          <span class="font-display font-extrabold text-6xl text-charcoal/[0.06] absolute top-2 right-4 select-none">02</span>
+          <span class="font-display font-extrabold text-6xl text-amber-500/15 absolute top-2 right-4 select-none">02</span>
           <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-md bg-amber-100 text-amberdark mb-3">Kenyal &amp; Bertekstur</span>
           <h3 class="font-display font-extrabold text-xl text-charcoal mb-2">Mie Kasar</h3>
           <p class="text-warmgray text-sm leading-relaxed relative z-10">
-            Potongan lebih lebar dengan tekstur kenyal seimbang yang memberi sensasi gigitan jelas bersama aneka topping.
+            Potongan lebih lebar dengan kekenyalan seimbang yang terasa mantap dipadukan dengan aneka topping gurih.
           </p>
         </div>
 
         <div class="oriental-frame bg-white rounded-2xl p-6 shadow-lg shadow-amber-900/5 relative overflow-hidden" data-aos="fade-up" data-aos-delay="300" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
-          <span class="font-display font-extrabold text-6xl text-charcoal/[0.06] absolute top-2 right-4 select-none">03</span>
+          <span class="font-display font-extrabold text-6xl text-amber-500/15 absolute top-2 right-4 select-none">03</span>
           <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-md bg-amber-100 text-amberdark mb-3">Tebal &amp; Super Kenyal</span>
           <h3 class="font-display font-extrabold text-xl text-charcoal mb-2">Mie Karet</h3>
           <p class="text-warmgray text-sm leading-relaxed relative z-10">
-            Berukuran lebih tebal dengan kekenyalan ekstra yang memberi kepuasan penuh pada tiap suapan mie favoritmu.
+            Berukuran tebal dengan elastisitas ekstra kenyal untuk sensasi gigitan yang berkarakter dan mengenyangkan.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 4. Cuplikan Menu Favorit (Preview 3 Menu Andalan) -->
+  <!-- 4. Cuplikan Menu Andalan (3 Kartu Preview) -->
   <section class="py-14 sm:py-20">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10" data-aos="fade-up" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-amberdark">Pilihan Unggulan</span>
+          <span class="text-xs font-bold uppercase tracking-widest text-amberdark">Favorit Pelanggan</span>
           <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-charcoal mt-1">
-            Cuplikan Menu Favorit
+            Cuplikan Menu Andalan
           </h2>
         </div>
         <p class="text-warmgray text-sm">
-          Beberapa menu andalan yang paling sering dipesan di FOOK_INC Medan.
+          Tersedia juga rakit mangkuk custom, spinner rekomendasi, dan total 57 menu lengkap.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <!-- Fook Inc Special -->
-        <article class="bg-white rounded-2xl border border-stone-200/90 hover:border-amber-400 shadow-lg shadow-amber-900/5 transition-all duration-300 overflow-hidden group" data-aos="fade-up" data-aos-delay="100" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
+        <article class="oriental-frame bg-white rounded-2xl hover:border-amberdark shadow-lg shadow-amber-900/5 transition-all duration-300 overflow-hidden group" data-aos="fade-up" data-aos-delay="100" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
           <div class="relative aspect-square overflow-hidden bg-stone-100">
             <img
               src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=800&q=80"
@@ -267,7 +285,7 @@
         </article>
 
         <!-- Mie Mozza -->
-        <article class="bg-white rounded-2xl border border-stone-200/90 hover:border-amber-400 shadow-lg shadow-amber-900/5 transition-all duration-300 overflow-hidden group" data-aos="fade-up" data-aos-delay="200" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
+        <article class="oriental-frame bg-white rounded-2xl hover:border-amberdark shadow-lg shadow-amber-900/5 transition-all duration-300 overflow-hidden group" data-aos="fade-up" data-aos-delay="200" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
           <div class="relative aspect-square overflow-hidden bg-stone-100">
             <img
               src="https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=800&q=80"
@@ -288,7 +306,7 @@
         </article>
 
         <!-- Bundling Berdua -->
-        <article class="bg-white rounded-2xl border border-stone-200/90 hover:border-amber-400 shadow-lg shadow-amber-900/5 transition-all duration-300 overflow-hidden group" data-aos="fade-up" data-aos-delay="300" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
+        <article class="oriental-frame bg-white rounded-2xl hover:border-amberdark shadow-lg shadow-amber-900/5 transition-all duration-300 overflow-hidden group" data-aos="fade-up" data-aos-delay="300" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
           <div class="relative aspect-square overflow-hidden bg-stone-100">
             <img
               src="https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
@@ -310,23 +328,23 @@
       </div>
 
       <div class="mt-10 text-center" data-aos="fade-up" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
-        <a href="menu.html" class="active:scale-95 transition inline-flex items-center justify-center gap-2 bg-charcoal hover:bg-stone-800 text-mustard font-display font-extrabold text-sm sm:text-base px-7 py-4 rounded-2xl shadow-xl">
-          Lihat Semua 57 Menu &amp; Paket Bundling →
+        <a href="menu.html" class="active:scale-95 transition inline-flex items-center justify-center gap-2 bg-charcoal hover:bg-stone-800 text-mustard font-display font-extrabold text-sm sm:text-base px-7 py-4 rounded-2xl shadow-xl border border-amber-400/30">
+          Lihat Semua 57 Menu &amp; Rakit Mangkok →
         </a>
       </div>
     </div>
   </section>
 
   <!-- 5. Blok Gelap Kontras (#1C1917) — Vibe & Fasilitas Kedai -->
-  <section class="py-16 sm:py-24 bg-charcoal text-white">
+  <section class="py-16 sm:py-24 bg-charcoal charcoal-lattice text-white">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="max-w-2xl mb-10" data-aos="fade-up" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
-        <span class="text-xs font-bold uppercase tracking-widest text-mustard">Suasana Kedai</span>
+        <span class="text-xs font-bold uppercase tracking-widest text-mustard">Cerita &amp; Kenyamanan</span>
         <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-1">
           Vibe &amp; Fasilitas Kedai
         </h2>
         <p class="text-stone-300 text-sm sm:text-base mt-2">
-          Nyaman buat makan siang santai, kumpul bareng teman, maupun kerja/nugas seharian di Medan.
+          Ruang hangat modern yang cocok untuk makan bareng keluarga, nongkrong teman, maupun kerja/nugas seharian di Medan.
         </p>
       </div>
 
@@ -345,13 +363,13 @@
               Dapur Terbuka &amp; Bersih
             </h3>
             <p class="text-stone-300 text-sm leading-relaxed mb-5">
-              Setiap pesanan mie, nasi, bubur, dan camilan disiapkan langsung di area terbuka yang tertata rapi dan higienis.
+              Proses pengolahan mie, topping, dan minuman dilakukan langsung di area terbuka yang tertata bersih sehingga kualitasnya terjaga.
             </p>
           </div>
           <div class="rounded-xl overflow-hidden h-48 sm:h-52 border border-stone-800">
             <img
               src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80"
-              alt="Area makan dan Open Kitchen FOOK_INC"
+              alt="Suasana ruang makan dan dapur terbuka FOOK_INC"
               class="w-full h-full object-cover"
             />
           </div>
@@ -363,11 +381,11 @@
             <ul class="space-y-3 text-sm text-stone-200">
               <li class="flex items-center gap-3">
                 <span class="w-7 h-7 rounded-lg bg-mustard/20 text-mustard flex items-center justify-center text-xs shrink-0">🍳</span>
-                <span><strong>Open Kitchen</strong> higienis &amp; transparan</span>
+                <span><strong>Open Kitchen</strong> higienis &amp; rapi</span>
               </li>
               <li class="flex items-center gap-3">
                 <span class="w-7 h-7 rounded-lg bg-mustard/20 text-mustard flex items-center justify-center text-xs shrink-0">❄️</span>
-                <span><strong>Full AC</strong> adem &amp; nyaman</span>
+                <span><strong>Full AC</strong> sejuk sepanjang waktu</span>
               </li>
               <li class="flex items-center gap-3">
                 <span class="w-7 h-7 rounded-lg bg-mustard/20 text-mustard flex items-center justify-center text-xs shrink-0">📶</span>
@@ -375,18 +393,18 @@
               </li>
               <li class="flex items-center gap-3">
                 <span class="w-7 h-7 rounded-lg bg-mustard/20 text-mustard flex items-center justify-center text-xs shrink-0">🔌</span>
-                <span><strong>Banyak Colokan</strong> di area duduk</span>
+                <span><strong>Banyak Colokan</strong> (Cocok Nugas / WFC)</span>
               </li>
             </ul>
           </div>
 
           <div class="bg-amber-500/10 border border-amber-400/30 rounded-2xl p-6 flex-1 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="300" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
             <p class="text-stone-100 text-sm italic leading-relaxed">
-              “Mienya kenyal banget, pilihan tekstur halusnya pas, tempatnya ber-AC adem, dan banyak colokan buat WFC seharian di Medan.”
+              “Mienya kenyal, pilihan tekstur halusnya pas, suasananya nyaman ber-AC, dan banyak colokan buat kerja atau nugas santai di Medan.”
             </p>
             <div class="mt-4 flex items-center justify-between text-xs">
-              <span class="font-bold text-mustard">★★★★★ Testimoni Google Maps</span>
-              <span class="text-stone-400">Pengunjung FOOK_INC</span>
+              <span class="font-bold text-mustard">★★★★★ Ulasan Pelanggan Google</span>
+              <span class="text-stone-400">Medan Petisah</span>
             </div>
           </div>
         </div>
@@ -398,7 +416,7 @@
   <section id="lokasi" class="py-14 sm:py-20">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="max-w-2xl mb-10" data-aos="fade-up" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
-        <span class="text-xs font-bold uppercase tracking-widest text-amberdark">Lokasi Kedai</span>
+        <span class="text-xs font-bold uppercase tracking-widest text-amberdark">Lokasi &amp; Operasional</span>
         <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-charcoal mt-1">
           Lokasi &amp; Jam Buka
         </h2>
@@ -414,13 +432,13 @@
               </p>
             </div>
             <div>
-              <div class="text-xs font-bold uppercase tracking-wider text-warmgray">Jam Buka</div>
+              <div class="text-xs font-bold uppercase tracking-wider text-warmgray">Jam Operasional</div>
               <p class="font-semibold text-charcoal text-base mt-1">
                 Setiap Hari, 08.00 – 21.00 WIB
               </p>
             </div>
             <div>
-              <div class="text-xs font-bold uppercase tracking-wider text-warmgray">Instagram Resmi</div>
+              <div class="text-xs font-bold uppercase tracking-wider text-warmgray">Instagram</div>
               <p class="font-semibold text-charcoal text-base mt-1">
                 @fook_inc
               </p>
@@ -432,7 +450,7 @@
               Instagram @fook_inc
             </a>
             <a href="menu.html" class="flex-1 active:scale-95 transition inline-flex items-center justify-center gap-2 bg-mustard hover:bg-amberdark text-charcoal font-bold text-sm px-4 py-3 rounded-xl text-center">
-              Buka Menu →
+              Pesan &amp; Reservasi →
             </a>
           </div>
         </div>
@@ -460,7 +478,58 @@
 
   <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
   <script>
+    const CART_STORAGE_KEY = "fook_inc_cart_v1";
+
+    function getWIBTimeParts() {
+      const formatter = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Jakarta",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      });
+      const parts = formatter.formatToParts(new Date());
+      const hour = parseInt(parts.find((p) => p.type === "hour")?.value || "0", 10);
+      const minute = parseInt(parts.find((p) => p.type === "minute")?.value || "0", 10);
+      return { hour, minute, totalMinutes: hour * 60 + minute };
+    }
+
+    function updateOpenStatusBadge() {
+      const badge = document.getElementById("openStatusBadge");
+      if (!badge) return;
+
+      const { totalMinutes } = getWIBTimeParts();
+      const openMinutes = 8 * 60;          // 08:00 WIB
+      const closeCutoffMinutes = 21 * 60;  // 21:00 WIB (08:00 - 20:59 WIB = Buka)
+
+      const isOpen = totalMinutes >= openMinutes && totalMinutes < closeCutoffMinutes;
+
+      if (isOpen) {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-[#16A34A] border border-emerald-500/25";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#16A34A] animate-pulse"></span><span>Sedang Buka • Tutup 21.00 WIB</span>`;
+      } else {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-100 text-[#DC2626] border border-red-500/25";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#DC2626]"></span><span>Tutup • Buka 08.00 WIB (Bisa Pre-Order / Reserved)</span>`;
+      }
+    }
+
+    function syncCartBadgeFromStorage() {
+      const badge = document.getElementById("navCartBadge");
+      if (!badge) return;
+      try {
+        const raw = localStorage.getItem(CART_STORAGE_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        const totalQty = Array.isArray(list) ? list.reduce((sum, item) => sum + (item.qty || 0), 0) : 0;
+        badge.textContent = totalQty;
+      } catch (e) {
+        badge.textContent = "0";
+      }
+    }
+
     function initHome() {
+      updateOpenStatusBadge();
+      syncCartBadgeFromStorage();
+      setInterval(updateOpenStatusBadge, 30000);
+
       if (window.AOS) {
         AOS.init({
           duration: 700,
@@ -469,6 +538,7 @@
         });
       }
     }
+
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", initHome);
     } else {
