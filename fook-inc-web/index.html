@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOOK_INC — Modern Halal Noodle Bar di Medan</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AOS (Animate On Scroll) via CDN -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF8F5',
+            charcoal: '#1C1917',
+            warmgray: '#57534E',
+            mustard: '#F59E0B',
+            amberdark: '#D97706',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #FAF8F5;
+      background-image: radial-gradient(rgba(28, 25, 23, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: #1C1917;
+      overflow-x: hidden;
+    }
+
+    .hero-glow {
+      background: radial-gradient(circle at center, rgba(245, 158, 11, 0.28) 0%, rgba(217, 119, 6, 0.08) 45%, transparent 72%);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 4.2s ease-in-out infinite;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 26s linear infinite;
+    }
+
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    .oriental-frame {
+      position: relative;
+      border: 1px solid #E7E5E4;
+    }
+
+    .oriental-frame::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px dashed rgba(217, 119, 6, 0.35);
+      border-radius: 0.85rem;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-amber-300 selection:text-stone-900">
+
+  <!-- Navbar Konsisten -->
+  <header id="navbar" class="sticky top-0 z-40 transition-all duration-300 backdrop-blur-md bg-[#FAF8F5]/85 border-b border-stone-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="index.html" class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-charcoal shrink-0">
+          FOOK_INC
+        </a>
+        <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#16A34A] text-white tracking-wide shrink-0">
+          100% HALAL
+        </span>
+      </div>
+
+      <nav class="flex items-center gap-1.5 sm:gap-5 text-xs sm:text-sm font-semibold">
+        <a href="index.html" class="text-charcoal font-bold px-2 py-1 rounded-lg bg-amber-100/80">
+          Beranda
+        </a>
+        <a href="menu.html" class="text-warmgray hover:text-charcoal px-2 py-1 rounded-lg transition">
+          Menu &amp; Order
+        </a>
+        <a href="index.html#lokasi" class="text-warmgray hover:text-charcoal px-2 py-1 rounded-lg transition">
+          Lokasi
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 1. Hero Section Asimetris -->
+  <section class="relative pt-8 pb-14 sm:pt-12 sm:pb-20 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-5 text-center lg:text-left" data-aos="fade-up" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
+        <div class="inline-flex items-center gap-2 bg-[#16A34A]/10 text-[#16A34A] border border-[#16A34A]/25 px-3.5 py-1 rounded-full text-xs font-bold">
+          100% HALAL • No Pork No Lard No Alcohol
+        </div>
+
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.35rem] leading-[1.12] tracking-tight text-charcoal">
+          Mie Ayam Dulu Yuk! <span class="text-amberdark underline decoration-mustard/60 decoration-4 underline-offset-4">Modern Halal Noodle Bar</span> di Medan.
+        </h1>
+
+        <p class="text-warmgray text-sm sm:text-base lg:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+          Nikmati sajian mie racikan homemade dengan konsep <strong class="text-charcoal font-semibold">Open Kitchen higienis</strong> dan pilihan tekstur mie yang bisa kamu sesuaikan sendiri—mulai dari suapan lembut sampai ekstra kenyal.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
+          <a href="menu.html" class="w-full sm:w-auto active:scale-95 transition inline-flex items-center justify-center gap-2 bg-mustard hover:bg-amberdark text-charcoal font-display font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-2xl shadow-lg shadow-amber-500/25">
+            Pesan Sekarang →
+          </a>
+          <a href="#lokasi" class="w-full sm:w-auto active:scale-95 transition inline-flex items-center justify-center gap-2 bg-white hover:bg-stone-50 text-charcoal border border-stone-300 font-semibold text-sm sm:text-base px-6 py-3.5 rounded-2xl">
+            Lihat Lokasi
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 relative flex justify-center" data-aos="fade-up" data-aos-delay="120" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
+        <div class="hero-glow absolute -inset-6 rounded-full pointer-events-none"></div>
+
+        <div class="relative w-full max-w-sm sm:max-w-md animate-float-slow">
+          <div class="rounded-3xl overflow-hidden bg-white p-2.5 shadow-xl shadow-amber-900/10 border border-stone-200/80">
+            <img
+              src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=80"
+              alt="Semangkuk mie halal FOOK_INC Medan"
+              class="w-full h-72 sm:h-80 object-cover rounded-2xl"
+            />
+          </div>
+
+          <div class="bg-charcoal text-white rounded-2xl px-4 py-3 shadow-xl border border-amber-400/30 flex items-center gap-3 -mt-6 ml-4 mr-4 sm:ml-6 sm:mr-0 sm:w-fit relative z-10">
+            <div class="w-10 h-10 rounded-xl bg-mustard text-charcoal font-display font-extrabold flex items-center justify-center text-lg shrink-0">
+              ★
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-sm sm:text-base text-amber-400 leading-tight">
+                ★ 4.8 (350+ Ulasan Google)
+              </div>
+              <div class="text-xs text-stone-300">
+                Jl. Biduk No. 8, Petisah Tengah, Medan
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Marquee / Running Text Banner -->
+  <div class="bg-charcoal text-mustard py-3 border-y border-stone-800 overflow-hidden select-none">
+    <div class="animate-marquee font-display font-bold text-xs sm:text-sm tracking-wider uppercase">
+      <span class="mx-4">★ 100% HALAL NO PORK NO LARD  •  MIE HALUS, KASAR &amp; KARET  •  OPEN KITCHEN  •  SIMPLE BIKIN KENYANG  •  MEDAN PETISAH ★</span>
+      <span class="mx-4">★ 100% HALAL NO PORK NO LARD  •  MIE HALUS, KASAR &amp; KARET  •  OPEN KITCHEN  •  SIMPLE BIKIN KENYANG  •  MEDAN PETISAH ★</span>
+      <span class="mx-4">★ 100% HALAL NO PORK NO LARD  •  MIE HALUS, KASAR &amp; KARET  •  OPEN KITCHEN  •  SIMPLE BIKIN KENYANG  •  MEDAN PETISAH ★</span>
+    </div>
+  </div>
+
+  <!-- 3. Bagian "3 Pilihan Tekstur Mie Homemade" -->
+  <section class="py-14 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10" data-aos="fade-up" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
+        <span class="text-xs font-bold uppercase tracking-widest text-amberdark">Racikan Homemade</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-charcoal mt-1">
+          3 Pilihan Tekstur Mie Homemade
+        </h2>
+        <p class="text-warmgray text-sm sm:text-base mt-2">
+          Setiap jenis mie dibuat untuk menghadirkan sensasi gigitan berbeda sesuai selera makanmu.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="oriental-frame bg-white rounded-2xl p-6 shadow-lg shadow-amber-900/5 relative overflow-hidden" data-aos="fade-up" data-aos-delay="100" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
+          <span class="font-display font-extrabold text-6xl text-charcoal/[0.06] absolute top-2 right-4 select-none">01</span>
+          <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-md bg-amber-100 text-amberdark mb-3">Halus &amp; Lembut</span>
+          <h3 class="font-display font-extrabold text-xl text-charcoal mb-2">Mie Halus</h3>
+          <p class="text-warmgray text-sm leading-relaxed relative z-10">
+            Helainya halus dan tipis, mudah menyatu dengan bumbu serta kuah racikan sehingga terasa ringan dan nyaman di mulut.
+          </p>
+        </div>
+
+        <div class="oriental-frame bg-white rounded-2xl p-6 shadow-lg shadow-amber-900/5 relative overflow-hidden" data-aos="fade-up" data-aos-delay="200" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
+          <span class="font-display font-extrabold text-6xl text-charcoal/[0.06] absolute top-2 right-4 select-none">02</span>
+          <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-md bg-amber-100 text-amberdark mb-3">Kenyal &amp; Bertekstur</span>
+          <h3 class="font-display font-extrabold text-xl text-charcoal mb-2">Mie Kasar</h3>
+          <p class="text-warmgray text-sm leading-relaxed relative z-10">
+            Potongan lebih lebar dengan tekstur kenyal seimbang yang memberi sensasi gigitan jelas bersama aneka topping.
+          </p>
+        </div>
+
+        <div class="oriental-frame bg-white rounded-2xl p-6 shadow-lg shadow-amber-900/5 relative overflow-hidden" data-aos="fade-up" data-aos-delay="300" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
+          <span class="font-display font-extrabold text-6xl text-charcoal/[0.06] absolute top-2 right-4 select-none">03</span>
+          <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-md bg-amber-100 text-amberdark mb-3">Tebal &amp; Super Kenyal</span>
+          <h3 class="font-display font-extrabold text-xl text-charcoal mb-2">Mie Karet</h3>
+          <p class="text-warmgray text-sm leading-relaxed relative z-10">
+            Berukuran lebih tebal dengan kekenyalan ekstra yang memberi kepuasan penuh pada tiap suapan mie favoritmu.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Cuplikan Menu Favorit (Preview 3 Menu Andalan) -->
+  <section class="py-14 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10" data-aos="fade-up" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amberdark">Pilihan Unggulan</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-charcoal mt-1">
+            Cuplikan Menu Favorit
+          </h2>
+        </div>
+        <p class="text-warmgray text-sm">
+          Beberapa menu andalan yang paling sering dipesan di FOOK_INC Medan.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Fook Inc Special -->
+        <article class="bg-white rounded-2xl border border-stone-200/90 hover:border-amber-400 shadow-lg shadow-amber-900/5 transition-all duration-300 overflow-hidden group" data-aos="fade-up" data-aos-delay="100" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
+          <div class="relative aspect-square overflow-hidden bg-stone-100">
+            <img
+              src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=800&q=80"
+              alt="Fook Inc Special"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-[#DC2626] text-white shadow">
+              Best Seller
+            </span>
+          </div>
+          <div class="p-5 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amberdark">Spesial Pasti Puas</span>
+              <h3 class="font-display font-extrabold text-lg text-charcoal">Fook Inc Special</h3>
+            </div>
+            <span class="font-display font-extrabold text-base sm:text-lg text-charcoal shrink-0">Rp 41K</span>
+          </div>
+        </article>
+
+        <!-- Mie Mozza -->
+        <article class="bg-white rounded-2xl border border-stone-200/90 hover:border-amber-400 shadow-lg shadow-amber-900/5 transition-all duration-300 overflow-hidden group" data-aos="fade-up" data-aos-delay="200" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
+          <div class="relative aspect-square overflow-hidden bg-stone-100">
+            <img
+              src="https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=800&q=80"
+              alt="Mie Mozza"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-[#DC2626] text-white shadow">
+              Viral
+            </span>
+          </div>
+          <div class="p-5 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amberdark">Spesial Pasti Puas</span>
+              <h3 class="font-display font-extrabold text-lg text-charcoal">Mie Mozza</h3>
+            </div>
+            <span class="font-display font-extrabold text-base sm:text-lg text-charcoal shrink-0">Rp 45K</span>
+          </div>
+        </article>
+
+        <!-- Bundling Berdua -->
+        <article class="bg-white rounded-2xl border border-stone-200/90 hover:border-amber-400 shadow-lg shadow-amber-900/5 transition-all duration-300 overflow-hidden group" data-aos="fade-up" data-aos-delay="300" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
+          <div class="relative aspect-square overflow-hidden bg-stone-100">
+            <img
+              src="https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80"
+              alt="Bundling Berdua"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-[#16A34A] text-white shadow">
+              Hemat
+            </span>
+          </div>
+          <div class="p-5 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amberdark">Paket Bundling</span>
+              <h3 class="font-display font-extrabold text-lg text-charcoal">Bundling Berdua</h3>
+            </div>
+            <span class="font-display font-extrabold text-base sm:text-lg text-charcoal shrink-0">Rp 55K</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="mt-10 text-center" data-aos="fade-up" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
+        <a href="menu.html" class="active:scale-95 transition inline-flex items-center justify-center gap-2 bg-charcoal hover:bg-stone-800 text-mustard font-display font-extrabold text-sm sm:text-base px-7 py-4 rounded-2xl shadow-xl">
+          Lihat Semua 57 Menu &amp; Paket Bundling →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Blok Gelap Kontras (#1C1917) — Vibe & Fasilitas Kedai -->
+  <section class="py-16 sm:py-24 bg-charcoal text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10" data-aos="fade-up" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
+        <span class="text-xs font-bold uppercase tracking-widest text-mustard">Suasana Kedai</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-1">
+          Vibe &amp; Fasilitas Kedai
+        </h2>
+        <p class="text-stone-300 text-sm sm:text-base mt-2">
+          Nyaman buat makan siang santai, kumpul bareng teman, maupun kerja/nugas seharian di Medan.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+        <div class="md:col-span-7 bg-stone-900/90 border border-stone-800 rounded-2xl p-6 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="100" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-mustard bg-mustard/10 px-3 py-1 rounded-full">
+                🍳 Open Kitchen Higienis
+              </span>
+              <span class="text-xs font-bold bg-[#16A34A]/20 text-emerald-400 border border-emerald-500/30 px-2.5 py-1 rounded-full">
+                100% Halal
+              </span>
+            </div>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white mb-2">
+              Dapur Terbuka &amp; Bersih
+            </h3>
+            <p class="text-stone-300 text-sm leading-relaxed mb-5">
+              Setiap pesanan mie, nasi, bubur, dan camilan disiapkan langsung di area terbuka yang tertata rapi dan higienis.
+            </p>
+          </div>
+          <div class="rounded-xl overflow-hidden h-48 sm:h-52 border border-stone-800">
+            <img
+              src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80"
+              alt="Area makan dan Open Kitchen FOOK_INC"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+
+        <div class="md:col-span-5 flex flex-col gap-5">
+          <div class="bg-stone-900/90 border border-stone-800 rounded-2xl p-6" data-aos="fade-up" data-aos-delay="200" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
+            <h3 class="font-display font-bold text-lg text-white mb-4">Fasilitas Kedai</h3>
+            <ul class="space-y-3 text-sm text-stone-200">
+              <li class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-lg bg-mustard/20 text-mustard flex items-center justify-center text-xs shrink-0">🍳</span>
+                <span><strong>Open Kitchen</strong> higienis &amp; transparan</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-lg bg-mustard/20 text-mustard flex items-center justify-center text-xs shrink-0">❄️</span>
+                <span><strong>Full AC</strong> adem &amp; nyaman</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-lg bg-mustard/20 text-mustard flex items-center justify-center text-xs shrink-0">📶</span>
+                <span><strong>Free Wi-Fi Kencang</strong> untuk santai &amp; kerja</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-lg bg-mustard/20 text-mustard flex items-center justify-center text-xs shrink-0">🔌</span>
+                <span><strong>Banyak Colokan</strong> di area duduk</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-amber-500/10 border border-amber-400/30 rounded-2xl p-6 flex-1 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="300" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
+            <p class="text-stone-100 text-sm italic leading-relaxed">
+              “Mienya kenyal banget, pilihan tekstur halusnya pas, tempatnya ber-AC adem, dan banyak colokan buat WFC seharian di Medan.”
+            </p>
+            <div class="mt-4 flex items-center justify-between text-xs">
+              <span class="font-bold text-mustard">★★★★★ Testimoni Google Maps</span>
+              <span class="text-stone-400">Pengunjung FOOK_INC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Bagian Lokasi & Jam Buka -->
+  <section id="lokasi" class="py-14 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10" data-aos="fade-up" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
+        <span class="text-xs font-bold uppercase tracking-widest text-amberdark">Lokasi Kedai</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-charcoal mt-1">
+          Lokasi &amp; Jam Buka
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-5 bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-lg shadow-amber-900/5 flex flex-col justify-between space-y-6" data-aos="fade-up" data-aos-delay="100" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
+          <div class="space-y-4">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-warmgray">Alamat Lengkap</div>
+              <p class="font-semibold text-charcoal text-base mt-1 leading-relaxed">
+                Jl. Biduk No. 8, Petisah Tengah, Kec. Medan Petisah, Kota Medan
+              </p>
+            </div>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-warmgray">Jam Buka</div>
+              <p class="font-semibold text-charcoal text-base mt-1">
+                Setiap Hari, 08.00 – 21.00 WIB
+              </p>
+            </div>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-warmgray">Instagram Resmi</div>
+              <p class="font-semibold text-charcoal text-base mt-1">
+                @fook_inc
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <a href="https://www.instagram.com/fook_inc/" target="_blank" rel="noopener noreferrer" class="flex-1 active:scale-95 transition inline-flex items-center justify-center gap-2 bg-charcoal hover:bg-stone-800 text-white font-semibold text-sm px-4 py-3 rounded-xl text-center">
+              Instagram @fook_inc
+            </a>
+            <a href="menu.html" class="flex-1 active:scale-95 transition inline-flex items-center justify-center gap-2 bg-mustard hover:bg-amberdark text-charcoal font-bold text-sm px-4 py-3 rounded-xl text-center">
+              Buka Menu →
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 rounded-2xl overflow-hidden border border-stone-200 shadow-lg shadow-amber-900/5 min-h-[300px] sm:min-h-[360px]" data-aos="fade-up" data-aos-delay="200" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">
+          <iframe
+            title="Peta Lokasi FOOK_INC Jl. Biduk No. 8 Medan"
+            src="https://www.google.com/maps?q=Jl.+Biduk+No.+8,+Petisah+Tengah,+Kec.+Medan+Petisah,+Kota+Medan&output=embed"
+            class="w-full h-full min-h-[300px] sm:min-h-[360px] border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Minimalis -->
+  <footer class="bg-white border-t border-stone-200 py-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-warmgray text-center sm:text-left">
+      <p>© 2026 <strong class="text-charcoal">FOOK_INC</strong> Medan. Hak cipta dilindungi.</p>
+      <p>Jl. Biduk No. 8, Petisah Tengah, Medan • 08.00 – 21.00 WIB</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    function initHome() {
+      if (window.AOS) {
+        AOS.init({
+          duration: 700,
+          easing: "ease-out-cubic",
+          once: true,
+        });
+      }
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initHome);
+    } else {
+      initHome();
+    }
+  </script>
+</body>
+</html>
